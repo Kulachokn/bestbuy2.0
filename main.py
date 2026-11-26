@@ -5,7 +5,9 @@ import store
 
 product_list = [products.Product("MacBook Air M2", price=1450, quantity=100),
                 products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),
-                products.Product("Google Pixel 7", price=500, quantity=250)
+                products.Product("Google Pixel 7", price=500, quantity=250),
+                products.NonStockedProduct("Windows License", price=125),
+                products.LimitedProduct("Shipping", price=10, quantity=250, maximum=1)
                 ]
 best_buy = store.Store(product_list)
 
@@ -55,21 +57,27 @@ def make_order(store_obj):
             continue
 
         product = active_products[product_number - 1]
-        already_ordered = 0
-        for listed_product, listed_amount in shopping_list:
-            if listed_product is product:
-                already_ordered += listed_amount
-        if already_ordered + amount > product.get_quantity():
-            print("Not enough items in stock!\n")
-            continue
+
+        # executed an error with "Windows License"
+        # already_ordered = 0
+        # for listed_product, listed_amount in shopping_list:
+        #     if listed_product is product:
+        #         already_ordered += listed_amount
+        # if already_ordered + amount > product.get_quantity():
+        #     print("Not enough items in stock!\n")
+        #     continue
 
         shopping_list.append((product, amount))
         print("Product added to list!\n")
 
     if shopping_list:
-        total = store_obj.order(shopping_list)
-        print("********")
-        print(f"Order made! Total payment: {total} $")
+        if shopping_list:
+            try:
+                total = store_obj.order(shopping_list)
+                print("********")
+                print(f"Order made! Total payment: {total} $")
+            except ValueError as error:
+                print(f"Error while making order: {error}")
 
 
 def start(store_obj):

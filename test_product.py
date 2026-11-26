@@ -1,3 +1,5 @@
+"""Unit tests for the Product class."""
+
 import pytest
 from products import Product
 
