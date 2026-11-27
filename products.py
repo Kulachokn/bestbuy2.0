@@ -16,6 +16,7 @@ class Product:
             raise ValueError("Quantity cannot be negative")
         self.quantity = quantity
         self.active = True
+        self.promotion = None
 
     def get_quantity(self) -> int:
         """Method that returns the quantity of the product."""
@@ -43,7 +44,10 @@ class Product:
 
     def show(self):
         """Method that returns the product details."""
-        return f"{self.name}, Price: {self.price}, Quantity: {self.quantity}"
+        details = f"{self.name}, Price: {self.price}, Quantity: {self.quantity}"
+        if self.promotion is not None:
+            details += f", Promotion: {self.promotion.name}"
+        return details
 
     def buy(self, quantity) -> float:
         """Method that buys the product"""
@@ -53,9 +57,21 @@ class Product:
             raise ValueError(f"Purchase is not possible; "
                              f"there are only {self.quantity} items in stock.")
 
-        total = quantity * self.price
+        if self.promotion is not None:
+            total = self.promotion.apply_promotion(self, quantity)
+        else:
+            total = quantity * self.price
+
         self.set_quantity(self.quantity - quantity)
         return total
+
+    def get_promotion(self):
+        """Method that returns the product promotion."""
+        return self.promotion
+
+    def set_promotion(self, promotion):
+        """Method that sets the product promotion."""
+        self.promotion = promotion
 
 
 class NonStockedProduct(Product):
@@ -66,14 +82,20 @@ class NonStockedProduct(Product):
 
     def show(self):
         """Method that returns the product details."""
-        return f"{self.name}, Price: {self.price}, Quantity: ♾️"
+        details = f"{self.name}, Price: {self.price}, Quantity: ♾️"
+        if self.promotion is not None:
+            details += f", Promotion: {self.promotion.name}"
+        return details
 
     def buy(self, quantity) -> float:
         """Method that buys the product"""
         if quantity < 1:
             raise ValueError("Quantity cannot be less than one")
 
-        total = quantity * self.price
+        if self.promotion is not None:
+            total = self.promotion.apply_promotion(self, quantity)
+        else:
+            total = quantity * self.price
         return total
 
 
@@ -94,19 +116,11 @@ class LimitedProduct(Product):
         if quantity > self.maximum:
             raise ValueError(f"You can buy it only {self.maximum}")
 
-        # if quantity < 1:
-        #     raise ValueError("Quantity cannot be less than one")
-        #
-        # total = quantity * self.price
-        # self.set_quantity(self.quantity - quantity)
-        # return total
         return super().buy(quantity)
 
 
 def main():
     """Main method"""
-
-
 
 
 if __name__ == "__main__":
