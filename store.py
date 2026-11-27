@@ -45,9 +45,18 @@ class Store:
             total += product.buy(quantity)
         return total
 
+    def __contains__(self, product):
+        """Method to check if a product is in the store."""
+        return product in self.products
+
+    def __add__(self, other_product_list):
+        new_store = Store([])
+        return new_store
+
 
 def main():
     """Main method"""
+
 
 if __name__ == "__main__":
     main()

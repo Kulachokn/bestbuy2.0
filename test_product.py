@@ -10,7 +10,7 @@ def test_create_normal_product():
 
     assert product.name == "MacBook Air M2"
     assert product.price == 1450
-    assert product.get_quantity() == 100
+    assert product.quantity == 100
     assert product.is_active() is True
 
 

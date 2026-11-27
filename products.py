@@ -14,20 +14,22 @@ class Product:
         self.price = float(price)
         if quantity < 0:
             raise ValueError("Quantity cannot be negative")
-        self.quantity = quantity
+        self._quantity = quantity
         self.active = True
-        self.promotion = None
+        self._promotion = None
 
-    def get_quantity(self) -> int:
+    @property
+    def quantity(self) -> int:
         """Method that returns the quantity of the product."""
         return self.quantity
 
-    def set_quantity(self, quantity):
+    @quantity.setter
+    def quantity(self, quantity):
         """Method that sets the quantity of the product."""
         if quantity < 0:
             raise ValueError("Quantity cannot be negative")
-        self.quantity = quantity
-        if self.quantity == 0:
+        self._quantity = quantity
+        if self._quantity == 0:
             self.deactivate()
 
     def is_active(self) -> bool:
@@ -42,7 +44,7 @@ class Product:
         """Method that deactivates the product."""
         self.active = False
 
-    def show(self):
+    def __str__(self):
         """Method that returns the product details."""
         details = f"{self.name}, Price: {self.price}, Quantity: {self.quantity}"
         if self.promotion is not None:
@@ -62,16 +64,26 @@ class Product:
         else:
             total = quantity * self.price
 
-        self.set_quantity(self.quantity - quantity)
+        self._quantity(self.quantity - quantity)
         return total
 
-    def get_promotion(self):
+    @property
+    def promotion(self):
         """Method that returns the product promotion."""
-        return self.promotion
+        return self._promotion
 
-    def set_promotion(self, promotion):
+    @promotion.setter
+    def promotion(self, promotion):
         """Method that sets the product promotion."""
         self.promotion = promotion
+
+    def __lt__(self, other):
+        """Return True if this product is more expensive than the other."""
+        return self.price < other.price
+
+    def __gt__(self, other):
+        """Return True if this product is more expensive than the other."""
+        return self.price > other.price
 
 
 class NonStockedProduct(Product):
@@ -80,7 +92,7 @@ class NonStockedProduct(Product):
     def __init__(self, name, price):
         super().__init__(name, price, quantity=0)
 
-    def show(self):
+    def __str__(self):
         """Method that returns the product details."""
         details = f"{self.name}, Price: {self.price}, Quantity: ♾️"
         if self.promotion is not None:
@@ -106,9 +118,9 @@ class LimitedProduct(Product):
         super().__init__(name, price, quantity)
         self.maximum = maximum
 
-    def show(self):
+    def __str__(self):
         """Method that returns the product details."""
-        return f"{super().show()}, Maximum per order: {self.maximum}"
+        return f"{super().__str__()}, Maximum per order: {self.maximum}"
 
     def buy(self, quantity) -> float:
         """Method that buys the product"""

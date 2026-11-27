@@ -2,6 +2,7 @@
 
 from abc import ABC, abstractmethod
 
+
 class Promotion(ABC):
     """Abstract base class for promotions"""
 
@@ -10,7 +11,7 @@ class Promotion(ABC):
 
     @abstractmethod
     def apply_promotion(self, product, quantity) -> float:
-        pass
+        """Return the total price for the quantity after the promotion."""
 
 
 class PercentDiscount(Promotion):
@@ -39,7 +40,6 @@ class SecondHalfPrice(Promotion):
 
 class ThirdOneFree(Promotion):
     """Promotion class for third one free"""
-
 
     def apply_promotion(self, product, quantity) -> float:
         """Return the total price where every third item is free."""
