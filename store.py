@@ -27,7 +27,7 @@ class Store:
         """Method to return the total amount in the store."""
         total = 0
         for product in self.products:
-            total += product.get_quantity()
+            total += product.quantity
         return total
 
     def get_all_products(self) -> List[products.Product]:

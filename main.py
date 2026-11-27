@@ -38,7 +38,7 @@ def print_menu():
 def list_products(store_obj):
     """Print all active products with their numbers."""
     for number, product in enumerate(store_obj.get_all_products(), start=1):
-        print(f"{number}. {product.show()}")
+        print(f"{number}. {product.__str__()}")
 
 
 def show_total_amount(store_obj):
@@ -70,15 +70,6 @@ def make_order(store_obj):
             continue
 
         product = active_products[product_number - 1]
-
-        # executed an error with "Windows License"
-        # already_ordered = 0
-        # for listed_product, listed_amount in shopping_list:
-        #     if listed_product is product:
-        #         already_ordered += listed_amount
-        # if already_ordered + amount > product.get_quantity():
-        #     print("Not enough items in stock!\n")
-        #     continue
 
         shopping_list.append((product, amount))
         print("Product added to list!\n")

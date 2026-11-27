@@ -21,7 +21,7 @@ class Product:
     @property
     def quantity(self) -> int:
         """Method that returns the quantity of the product."""
-        return self.quantity
+        return self._quantity
 
     @quantity.setter
     def quantity(self, quantity):
@@ -46,7 +46,7 @@ class Product:
 
     def __str__(self):
         """Method that returns the product details."""
-        details = f"{self.name}, Price: {self.price}, Quantity: {self.quantity}"
+        details = f"{self.name}, Price: {self.price}, Quantity: {self._quantity}"
         if self.promotion is not None:
             details += f", Promotion: {self.promotion.name}"
         return details
@@ -55,16 +55,16 @@ class Product:
         """Method that buys the product"""
         if quantity < 1:
             raise ValueError("Quantity cannot be less than one")
-        if quantity > self.quantity:
+        if quantity > self._quantity:
             raise ValueError(f"Purchase is not possible; "
-                             f"there are only {self.quantity} items in stock.")
+                             f"there are only {self._quantity} items in stock.")
 
         if self.promotion is not None:
             total = self.promotion.apply_promotion(self, quantity)
         else:
             total = quantity * self.price
 
-        self._quantity(self.quantity - quantity)
+        self._quantity = self.quantity - quantity
         return total
 
     @property
@@ -75,7 +75,7 @@ class Product:
     @promotion.setter
     def promotion(self, promotion):
         """Method that sets the product promotion."""
-        self.promotion = promotion
+        self._promotion = promotion
 
     def __lt__(self, other):
         """Return True if this product is more expensive than the other."""
